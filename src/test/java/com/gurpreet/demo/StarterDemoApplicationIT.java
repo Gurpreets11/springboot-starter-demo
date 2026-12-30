@@ -47,4 +47,18 @@ class StarterDemoApplicationIT {
         assertThat(authService).isNotNull();
         assertThat(passwordResetService).isNotNull();
     }
+    @Autowired com.gurpreet.demo.product.service.ProductService products;
+    @Test
+    @org.springframework.transaction.annotation.Transactional
+    void productLifecycle() {
+        var request = new com.gurpreet.demo.product.dto.ProductRequest("test-1", "Test product", new java.math.BigDecimal("12.50"), 5);
+        var created = products.create(request);
+        assertThat(created.sku()).isEqualTo("TEST-1");
+        assertThat(products.get(created.id()).name()).isEqualTo("Test product");
+        assertThat(products.list(0,10,"test-1","name","asc").getTotalElements()).isEqualTo(1);
+        var updated = products.update(created.id(), new com.gurpreet.demo.product.dto.ProductRequest("test-1","Updated",request.price(),8));
+        assertThat(updated.stock()).isEqualTo(8);
+        products.delete(created.id());
+        org.assertj.core.api.Assertions.assertThatThrownBy(()->products.get(created.id())).isInstanceOf(com.gurpreet.starter.exception.ResourceNotFoundException.class);
+    }
 }
