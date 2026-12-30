@@ -20,6 +20,10 @@ management:
       exposure:
         include: health
 gurpreet:
+  authstarter:
+    password-reset:
+      token-expiry-minutes: 30
+      reset-url-template: "https://example.invalid/reset-password?token={token}"
   starter:
     jwt:
       secret: ${JWT_SECRET}
@@ -32,6 +36,8 @@ gurpreet:
         - /api/auth/register
         - /api/auth/login
         - /api/auth/refresh
+        - /api/auth/forgot-password
+        - /api/auth/reset-password
         - /actuator/health
     email:
       enabled: false

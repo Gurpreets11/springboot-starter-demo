@@ -27,6 +27,7 @@ class StarterDemoApplicationIT {
     @Autowired UserRepository users;
     @Autowired RoleRepository roles;
     @Autowired AuthService authService;
+    @Autowired com.gurpreet.authstarter.service.PasswordResetService passwordResetService;
     @Autowired com.gurpreet.demo.user.service.UserService userService;
     @Autowired org.springframework.security.crypto.password.PasswordEncoder encoder;
 
@@ -44,5 +45,6 @@ class StarterDemoApplicationIT {
         assertThat(users.count()).isZero();
         assertThat(roles.count()).isEqualTo(2);
         assertThat(authService).isNotNull();
+        assertThat(passwordResetService).isNotNull();
     }
 }

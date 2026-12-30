@@ -1,4 +1,11 @@
 spring:
+  mail:
+    host: ${MAIL_HOST:localhost}
+    port: ${MAIL_PORT:1025}
+    properties:
+      mail.smtp.connectiontimeout: 5000
+      mail.smtp.timeout: 5000
+      mail.smtp.writetimeout: 5000
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:15432/starter_demo}
 springdoc:
@@ -8,12 +15,20 @@ springdoc:
     enabled: true
 gurpreet:
   starter:
+    email:
+      enabled: true
+      from-address: no-reply@example.com
     security:
       public-endpoints:
         - /api/auth/register
         - /api/auth/login
         - /api/auth/refresh
+        - /api/auth/forgot-password
+        - /api/auth/reset-password
         - /actuator/health
         - /swagger-ui.html
         - /swagger-ui/**
         - /v3/api-docs/**
+  authstarter:
+    password-reset:
+      reset-url-template: "http://localhost:4200/reset-password?token={token}"
