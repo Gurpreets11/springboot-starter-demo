@@ -1,0 +1,18 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/starter_demo}
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+gurpreet:
+  starter:
+    security:
+      public-endpoints:
+        - /api/auth/login
+        - /api/auth/refresh
+        - /actuator/health
+        - /swagger-ui.html
+        - /swagger-ui/**
+        - /v3/api-docs/**
