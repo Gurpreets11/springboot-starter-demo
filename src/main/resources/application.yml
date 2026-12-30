@@ -39,6 +39,25 @@ gurpreet:
         - /api/auth/forgot-password
         - /api/auth/reset-password
         - /actuator/health
+    rate-limit:
+      enabled: true
+      capacity: 60
+      refill-tokens: 60
+      refill-duration-seconds: 60
+      strict-capacity: 5
+      strict-refill-tokens: 5
+      strict-refill-duration-seconds: 60
+      strict-paths:
+        - /api/auth/login
+        - /api/auth/register
+        - /api/auth/refresh
+        - /api/auth/forgot-password
+        - /api/auth/reset-password
+      exclude-paths:
+        - /actuator/health
+        - /swagger-ui
+        - /swagger-ui.html
+        - /v3/api-docs
     email:
       enabled: false
     swagger:
