@@ -1,0 +1,48 @@
+name: Demo CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: Gurpreets11/springboot-api-starter
+          ref: ${{ vars.API_STARTER_REF || 'refactor-foundation' }}
+          path: dependencies/api
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Gurpreets11/springboot-auth-starter
+          ref: ${{ vars.AUTH_STARTER_REF || 'refactor-foundation' }}
+          path: dependencies/auth
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+          cache-dependency-path: |
+            pom.xml
+            dependencies/api/pom.xml
+            dependencies/auth/pom.xml
+      - name: Install API Starter
+        run: mvn -B -ntp -f dependencies/api/pom.xml clean install
+      - name: Install Auth Starter
+        run: mvn -B -ntp -f dependencies/auth/pom.xml clean install
+      - name: Verify demo including PostgreSQL integration tests
+        run: mvn -B -ntp clean verify -Pdatabase-it
+      - name: Build runtime image
+        run: docker build -t starter-demo:ci .
+      - name: Upload executable JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: starter-demo
+          path: target/springboot-starter-demo-0.1.0-SNAPSHOT.jar
+          if-no-files-found: error

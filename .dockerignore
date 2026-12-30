@@ -1,0 +1,4 @@
+**
+!Dockerfile
+!target/
+!target/springboot-starter-demo-0.1.0-SNAPSHOT.jar
