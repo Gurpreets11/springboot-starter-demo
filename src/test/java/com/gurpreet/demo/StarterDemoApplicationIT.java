@@ -27,6 +27,17 @@ class StarterDemoApplicationIT {
     @Autowired UserRepository users;
     @Autowired RoleRepository roles;
     @Autowired AuthService authService;
+    @Autowired com.gurpreet.demo.user.service.UserService userService;
+    @Autowired org.springframework.security.crypto.password.PasswordEncoder encoder;
+
+    @Test
+    @org.springframework.transaction.annotation.Transactional
+    void registersUserInPostgres() {
+        var request = new com.gurpreet.demo.user.dto.RegisterRequest("alice", "alice@example.com", "test-password-123");
+        var response = userService.register(request);
+        assertThat(response.roles()).containsExactly("ROLE_USER");
+        assertThat(encoder.matches(request.password(), users.findByUsername("alice").orElseThrow().getPassword())).isTrue();
+    }
 
     @Test
     void startsWithMigratedSchemaAndStarterBeans() {

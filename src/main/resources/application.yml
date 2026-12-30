@@ -29,6 +29,7 @@ gurpreet:
       stateless: true
       csrf-disabled: true
       public-endpoints:
+        - /api/auth/register
         - /api/auth/login
         - /api/auth/refresh
         - /actuator/health

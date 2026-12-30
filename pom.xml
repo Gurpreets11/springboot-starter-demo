@@ -4,11 +4,7 @@
     <groupId>com.gurpreet.demo</groupId><artifactId>springboot-starter-demo</artifactId><version>0.1.0-SNAPSHOT</version>
     <properties><java.version>17</java.version></properties>
     <dependencies>
-        <dependency>
-            <groupId>com.gurpreet.starter</groupId>
-            <artifactId>springboot-api-starter</artifactId>
-            <version>2.0.0</version>
-        </dependency>
+
         <dependency>
             <groupId>com.gurpreet.authstarter</groupId>
             <artifactId>springboot-auth-starter</artifactId>

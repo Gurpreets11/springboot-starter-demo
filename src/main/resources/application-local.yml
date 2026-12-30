@@ -1,6 +1,6 @@
 spring:
   datasource:
-    url: ${DB_URL:jdbc:postgresql://localhost:5432/starter_demo}
+    url: ${DB_URL:jdbc:postgresql://localhost:15432/starter_demo}
 springdoc:
   api-docs:
     enabled: true
@@ -10,6 +10,7 @@ gurpreet:
   starter:
     security:
       public-endpoints:
+        - /api/auth/register
         - /api/auth/login
         - /api/auth/refresh
         - /actuator/health
